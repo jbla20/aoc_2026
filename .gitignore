@@ -1,0 +1,6 @@
+/target
+# Puzzle inputs are personal; Advent of Code asks that they are not shared.
+/inputs
+
+# Third-party reference material, kept local only.
+/Lets Get Rusty Cheat Sheet.pdf
