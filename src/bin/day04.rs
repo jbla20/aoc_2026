@@ -1,5 +1,4 @@
 use std::collections::HashMap;
-use std::collections::HashSet;
 
 /////////////
 // HELPERS //
@@ -15,34 +14,25 @@ fn get_line_pattern_length(line: &[char]) -> usize {
         return 1;
     }
 
-    // Smallest possible pattern length is the number of unique characters
-    let mut pattern_length = unique_chars.len();
-
-    // Test pattern lengths until we find a valid one
-    for i in pattern_length..=line.len() {
-        if is_valid_pattern(&unique_chars, i) {
-            pattern_length = i;
-            break;
-        }
-    }
-    
-    pattern_length
+    // Find the first valid pattern length starting from the number of unique characters
+    (unique_chars.len()..=line.len())
+        .find(|&i| is_valid_pattern(&unique_chars, i))
+        .expect("p = line.len() should always be valid")
 }
 
 fn is_valid_pattern(unique_chars: &HashMap<char, Vec<usize>>, pattern_length: usize) -> bool {
-    let mut remainder_set: HashSet<usize> = HashSet::new();
+    let mut occupied_remainders = vec![false; pattern_length];
 
     for indices in unique_chars.values() {
-        // Collect the indices into a group of remainders modulo the pattern length
-        let group = indices.iter().map(|&index| index % pattern_length).collect();
-
-        // Check if any of the remainders in this group are already in the remainder set
-        if !remainder_set.is_disjoint(&group) {
+        // Check if any of the indeces match an already occupied remainder
+        if indices.iter().any(|&index| occupied_remainders[index % pattern_length]) {
             return false;
         }
 
-        // Extend the remainder set with the new group of remainders
-        remainder_set.extend(group);
+        // Extend the occupied remainders
+        for &index in indices {
+            occupied_remainders[index % pattern_length] = true;
+        }
     }
 
     true
