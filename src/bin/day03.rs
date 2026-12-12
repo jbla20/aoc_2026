@@ -4,7 +4,7 @@
 
 fn input_as_map(input: &str) -> Vec<Vec<bool>> {
     input.lines().map(|line| {
-        line.chars().map(|c| c == '#').collect()
+        line.trim().chars().map(|c| c == '#').collect()
     }).collect()
 }
 
@@ -104,32 +104,32 @@ mod tests {
     // Paste the example from the puzzle between the quotes, without indenting it.
     // The backslash after the opening quote skips the first newline.
     const EXAMPLE1_1: &str = "\
-#.###
-.##.#
-##.##
-.#.#.
-.##.#";
+    #.###
+    .##.#
+    ##.##
+    .#.#.
+    .##.#";
 
     const EXAMPLE1_2: &str = "\
-.##..
-.##.#
-.....
-#.##.
-..##.";
+    .##..
+    .##.#
+    .....
+    #.##.
+    ..##.";
 
     const EXAMPLE1_3: &str = "\
-#.#.#
-.....
-#.#.#
-.....
-#.#.#";
+    #.#.#
+    .....
+    #.#.#
+    .....
+    #.#.#";
 
     const EXAMPLE1_4: &str = "\
-#####
-#####
-#####
-#####
-#####";
+    #####
+    #####
+    #####
+    #####
+    #####";
 
     #[test]
     fn part1_example() {
@@ -140,38 +140,38 @@ mod tests {
     }
 
     const EXAMPLE2_1: &str = "\
-....#..
-.......
-#......
-.......
-......#
-.......
-..#....";
+    ....#..
+    .......
+    #......
+    .......
+    ......#
+    .......
+    ..#....";
 
     const EXAMPLE2_2: &str = "\
-#..#..#
-.......
-.......
-#..#..#
-.......
-.......
-#..#..#";
+    #..#..#
+    .......
+    .......
+    #..#..#
+    .......
+    .......
+    #..#..#";
 
     const EXAMPLE2_3: &str = "\
-#.###
-.##.#
-##.##
-.#.#.
-.##.#";
+    #.###
+    .##.#
+    ##.##
+    .#.#.
+    .##.#";
 
     const EXAMPLE2_4: &str = "\
-#######
-#######
-#######
-#######
-#######
-#######
-#######";
+    #######
+    #######
+    #######
+    #######
+    #######
+    #######
+    #######";
 
     #[test]
     fn part2_example() {
