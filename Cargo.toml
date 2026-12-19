@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+itertools = "0.16.0"
 
 # Optimised builds still get debug symbols and overflow checks,
 # so `cargo run --release` stays fast without hiding arithmetic bugs.
